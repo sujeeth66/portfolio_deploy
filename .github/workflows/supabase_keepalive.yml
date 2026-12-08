@@ -21,7 +21,6 @@ jobs:
           fi
 
           curl --fail-with-body --silent --show-error \
-            "$SUPABASE_URL/rest/v1/" \
+            "$SUPABASE_URL/rest/v1/projects?select=id&limit=1" \
             -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            -H "Accept: application/openapi+json"
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY"
