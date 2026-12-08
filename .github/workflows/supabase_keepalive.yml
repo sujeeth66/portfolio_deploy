@@ -15,7 +15,13 @@ jobs:
           SUPABASE_URL: "https://ozpwzamxecqbrqlcydwc.supabase.co"
           SUPABASE_ANON_KEY: "${{ vars.SUPABASE_ANON_KEY }}"
         run: |
+          if [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::SUPABASE_ANON_KEY repository variable is missing"
+            exit 1
+          fi
+
           curl --fail-with-body --silent --show-error \
-            "$SUPABASE_URL/rest/v1/projects?select=id&limit=1" \
+            "$SUPABASE_URL/rest/v1/" \
             -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY"
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Accept: application/openapi+json"
